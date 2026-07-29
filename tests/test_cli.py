@@ -7,6 +7,7 @@ from typer.testing import CliRunner
 
 from entropy_governance import __version__
 from entropy_governance.cli import app
+from entropy_governance.tesseract import TesseractSlice
 
 runner = CliRunner()
 
@@ -66,6 +67,17 @@ class TestGovernanceSim:
     def test_tesseract_slices_shown(self):
         result = runner.invoke(app, ["governance-sim"])
         assert "Tesseract" in result.output
+
+    def test_steps_controls_tesseract_row_count(self):
+        """--steps must control the displayed Tesseract slice count, not just
+        the CREP simulation (previously hardcoded to 4 regardless of --steps,
+        see entropy-governance-blindtest)."""
+        result = runner.invoke(app, ["governance-sim", "--steps", "7"])
+        assert result.exit_code == 0
+        ts = TesseractSlice(dt=0.1)
+        expected_slices = ts.slice(t_start=0.0, n_steps=7)
+        for value in expected_slices:
+            assert f"{value:.4f}" in result.output
 
 
 class TestDuality:

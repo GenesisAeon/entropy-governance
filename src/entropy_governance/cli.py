@@ -41,7 +41,7 @@ err_console = Console(stderr=True)
 @app.command()
 def version() -> None:
     """Show the entropy-governance version."""
-    console.print(f"entropy-governance [bold]{__version__}[/bold]")
+    console.print(f"entropy-governance [bold]{__version__}[/bold]", highlight=False)
 
 
 # ---------------------------------------------------------------------------
@@ -89,7 +89,7 @@ def cmd_governance_sim(
     crep_val = _crep(t, ds_dt, s_max)
 
     ts = TesseractSlice(dt=dt)
-    slices = ts.slice(t_start=0.0, n_steps=4)
+    slices = ts.slice(t_start=0.0, n_steps=steps)
 
     tbl = Table(title="Tesseract Slices", show_header=True)
     tbl.add_column("Slice #", style="dim")

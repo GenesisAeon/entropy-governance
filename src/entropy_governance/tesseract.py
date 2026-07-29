@@ -1,34 +1,35 @@
-"""Tesseract time-slices for 4-D governance simulation.
-
-Optionally integrates with ``implosive-genesis`` for fractal chronology
-validation.  When that package is not installed the built-in
-:class:`_FallbackValidator` is used instead so the module works standalone.
-"""
+"""Tesseract time-slices for 4-D governance simulation."""
 
 from __future__ import annotations
 
 import numpy as np
 
 # ---------------------------------------------------------------------------
-# Optional implosive-genesis integration
+# implosive-genesis presence detection
 # ---------------------------------------------------------------------------
+#
+# ``implosive_genesis.chronology.ChronologyValidator`` shares a class name
+# with the validator below but is not a drop-in replacement: its
+# ``validate()`` takes no arguments and checks that package's own fixed set
+# of 10 internal chronology parts, not an arbitrary strictly-increasing
+# array. There is no real integration point between the two, so this module
+# always uses its own validation logic; ``has_implosive_genesis`` only
+# reports whether the sibling package is importable.
 
 try:
-    from implosive_genesis.chronology import (  # type: ignore[import-not-found]
-        ChronologyValidator as _ChronologyValidator,
-    )
+    import implosive_genesis  # noqa: F401  # type: ignore[import-not-found]
 
     _HAS_IMPLOSIVE_GENESIS = True
 except ModuleNotFoundError:
     _HAS_IMPLOSIVE_GENESIS = False
 
-    class _ChronologyValidator:  # type: ignore[no-redef]
-        """Fallback validator used when implosive-genesis is not installed."""
 
-        def validate(self, slices: np.ndarray) -> None:
-            """Ensure slices are strictly increasing."""
-            if len(slices) > 1 and not np.all(np.diff(slices) > 0):
-                raise ValueError("Time slices must be strictly increasing.")
+class _ChronologyValidator:
+    """Ensures generated time slices are strictly increasing."""
+
+    def validate(self, slices: np.ndarray) -> None:
+        if len(slices) > 1 and not np.all(np.diff(slices) > 0):
+            raise ValueError("Time slices must be strictly increasing.")
 
 
 # ---------------------------------------------------------------------------
@@ -41,8 +42,8 @@ class TesseractSlice:
 
     Each call to :meth:`slice` generates *n_steps* evenly-spaced time points
     starting at *t_start* with step *dt*.  The resulting array is validated
-    via a :class:`ChronologyValidator` (implosive-genesis when available,
-    built-in fallback otherwise).
+    via :class:`_ChronologyValidator`, which checks that the slices are
+    strictly increasing.
 
     Args:
         dt: Time step between consecutive slices (default 0.1).
