@@ -2,7 +2,15 @@
 
 from __future__ import annotations
 
-__version__ = "0.1.0"
+from importlib.metadata import PackageNotFoundError
+from importlib.metadata import version as _version
+
+try:
+    __version__ = _version("entropy-governance")
+except PackageNotFoundError:
+    # Not installed, e.g. running from source.
+    __version__ = "0.0.0+unknown"
+
 __author__ = "GenesisAeon Team"
 
 from .core import crep, duality_factor, entropy_price
