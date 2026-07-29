@@ -17,7 +17,7 @@ import numpy as np
 # reports whether the sibling package is importable.
 
 try:
-    import implosive_genesis  # noqa: F401  # type: ignore[import-not-found]
+    import implosive_genesis  # type: ignore  # noqa: F401
 
     _HAS_IMPLOSIVE_GENESIS = True
 except ModuleNotFoundError:
