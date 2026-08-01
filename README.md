@@ -9,7 +9,7 @@ Direct bridge to `entropy-table` and optional fractal integration with `implosiv
 [![License: GPL v3+](https://img.shields.io/badge/Code-GPLv3--or--later-blue.svg)](LICENSE-CODE)
 [![Docs License: CC BY 4.0](https://img.shields.io/badge/Docs-CC%20BY%204.0-lightgrey.svg)](LICENSE-DOCS)
 [![PyPI](https://img.shields.io/pypi/v/entropy-governance)](https://pypi.org/project/entropy-governance/)
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.18962979.svg)](https://doi.org/10.5281/zenodo.18962979)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.20974880.svg)](https://doi.org/10.5281/zenodo.20974880)
 
 ---
 
@@ -123,16 +123,13 @@ If you use entropy-governance in academic work, please cite:
 
 ```
 GenesisAeon Team. (2026). entropy-governance: Entropy-Governance Duality (v1.0.0) [Software].
-Zenodo. https://doi.org/10.5281/zenodo.18962979
+Zenodo. https://doi.org/10.5281/zenodo.20974880
 ```
 
-> **DOI**: 10.5281/zenodo.18962979
+> **DOI**: 10.5281/zenodo.20974880
 > **PyPI**: `pip install entropy-governance==1.0.0`
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.PLACEHOLDER.svg)](https://doi.org/10.5281/zenodo.PLACEHOLDER)
-
-> DOI will be assigned automatically on first GitHub Release once
-> Zenodo–GitHub integration is enabled for this repo.
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.20974880.svg)](https://doi.org/10.5281/zenodo.20974880)
 
 ---
 

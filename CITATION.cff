@@ -11,7 +11,7 @@ repository-code: "https://github.com/GenesisAeon/entropy-governance"
 license:
   - GPL-3.0-or-later
   - CC-BY-4.0
-doi: 10.5281/zenodo.18962979
+doi: 10.5281/zenodo.20974880
 abstract: >
   Entropy-Governance Duality framework: S∝A (action-governed) vs S∝V
   (volume-governed), entropic pricing, CREP and Tesseract time-slices.
