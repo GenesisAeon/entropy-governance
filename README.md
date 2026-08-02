@@ -10,6 +10,7 @@ Direct bridge to `entropy-table` and optional fractal integration with `implosiv
 [![Docs License: CC BY 4.0](https://img.shields.io/badge/Docs-CC%20BY%204.0-lightgrey.svg)](LICENSE-DOCS)
 [![PyPI](https://img.shields.io/pypi/v/entropy-governance)](https://pypi.org/project/entropy-governance/)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.20974880.svg)](https://doi.org/10.5281/zenodo.20974880)
+[![GenesisAeon Package](https://img.shields.io/badge/GenesisAeon-P74-blueviolet.svg)](https://github.com/GenesisAeon)
 
 ---
 
